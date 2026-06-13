@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по языкам</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <!-- Header -->
+    <header class="relative min-h-[80vh] flex items-center justify-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-900/60 to-slate-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-3xl text-white">
+            <h1 class="text-5xl md:text-7xl font-black mb-6">Ваш личный репетитор</h1>
+            <p class="text-xl mb-10 font-light opacity-90">Английский, Испанский и Немецкий языки с результатом</p>
+            <a href="#contact" class="bg-indigo-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-indigo-700 transition">Записаться</a>
+        </div>
+    </header>
+
+    <!-- Форма -->
+    <section id="contact" class="py-24 px-4">
+        <div class="max-w-xl mx-auto bg-white p-10 rounded-3xl shadow-xl border border-slate-100">
+            <h2 class="text-3xl font-bold mb-8 text-center">Записаться на урок</h2>
+            <form id="tg-form" class="space-y-5">
+                <input type="text" id="name" placeholder="Ваше имя" required class="w-full p-4 border rounded-xl">
+                <input type="text" id="contact" placeholder="Telegram или Телефон" required class="w-full p-4 border rounded-xl">
+                <select id="language" class="w-full p-4 border rounded-xl">
+                    <option>Английский</option>
+                    <option>Испанский</option>
+                    <option>Немецкий</option>
+                </select>
+                <button type="submit" class="w-full bg-indigo-600 text-white p-4 rounded-xl font-bold hover:bg-indigo-700">Отправить</button>
+            </form>
+            <p id="status" class="mt-4 text-center hidden font-bold"></p>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById('tg-form');
+        const status = document.getElementById('status');
+
+        // ВАШИ ДАННЫЕ (можно оставить здесь для простого сайта)
+        const TOKEN = "ВАШ_ТОКЕН_БОТА";
+        const CHAT_ID = "ВАШ_CHAT_ID";
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const message = `🔔 Заявка:\n👤 Имя: ${document.getElementById('name').value}\n📞 Контакт: ${document.getElementById('contact').value}\n📚 Язык: ${document.getElementById('language').value}`;
+            
+            try {
+                await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({chat_id: CHAT_ID, text: message})
+                });
+                status.textContent = "Успешно отправлено!";
+                status.className = "mt-4 text-center text-green-600 font-bold";
+                form.reset();
+            } catch (err) {
+                status.textContent = "Ошибка отправки.";
+                status.className = "mt-4 text-center text-red-600 font-bold";
+            }
+            status.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
